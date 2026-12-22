@@ -1,0 +1,27 @@
+{
+  "total_listings": 6372,
+  "valid_price_count": 5596,
+  "ladder_count": 2985,
+  "ladder_percent": 46.8,
+  "by_district": {
+    "فاز ۱": 5818,
+    "فاز ۲": 515,
+    "نامشخص": 4,
+    "باغشهر دادگستری قدیم": 3,
+    "باغشهر گلبهار صدرا": 31,
+    "باغشهر بهارستان صدرا": 1
+  },
+  "min_price": 728000000,
+  "max_price": 80000000000,
+  "mean_price": 12571528591,
+  "median_price": 11650000000,
+  "date": "2026-12-19",
+  "source_file": "capture_2026-12-19.json",
+  "complete": true,
+  "complete_by_target": {
+    "sadra": true
+  },
+  "by_target": {
+    "sadra": 6372
+  }
+}

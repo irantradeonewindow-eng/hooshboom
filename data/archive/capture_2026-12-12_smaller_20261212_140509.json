@@ -1,0 +1,395 @@
+{
+  "collected_at": "2026-12-12T14:05:09.877287+00:00",
+  "listing_count": 18,
+  "response_count": 2,
+  "meta": {
+    "complete": true,
+    "targets": {
+      "sadra": {
+        "ok": true,
+        "n": 18,
+        "url": "https://divar.ir/s/sadra/buy-apartment",
+        "complete": true,
+        "bands": 2,
+        "stop_reasons": [
+          "end",
+          "end"
+        ]
+      }
+    }
+  },
+  "responses": [
+    {
+      "list_widgets": [
+        {
+          "widget_type": "POST_ROW",
+          "data": {
+            "token": "waXQahSl",
+            "title": "واحد دوخواب سند ملکی",
+            "middle_description_text": "۱۰,۵۰۰,۰۰۰,۰۰۰ تومان",
+            "bottom_description_text": "پله شده | در فاز ۱ | پله",
+            "red_text": null,
+            "image_url": "",
+            "image_count": 0,
+            "action": {
+              "payload": {
+                "web_info": {
+                  "district_persian": "فاز ۱",
+                  "city_persian": ""
+                }
+              }
+            }
+          }
+        },
+        {
+          "widget_type": "POST_ROW",
+          "data": {
+            "token": "waUQRaGz",
+            "title": "وزارت دفاع دو خواب شیک و مرتب در شهر صدرا",
+            "middle_description_text": "۷,۷۸۰,۰۰۰,۰۰۰ تومان",
+            "bottom_description_text": "پله شده | املاک دژ سپید در فاز ۱ | پله",
+            "red_text": null,
+            "image_url": "",
+            "image_count": 0,
+            "action": {
+              "payload": {
+                "web_info": {
+                  "district_persian": "فاز ۱",
+                  "city_persian": ""
+                }
+              }
+            }
+          }
+        },
+        {
+          "widget_type": "POST_ROW",
+          "data": {
+            "token": "wadQlPCU",
+            "title": "فروش دو خواب بناسازان",
+            "middle_description_text": "۸,۴۷۰,۰۰۰,۰۰۰ تومان",
+            "bottom_description_text": "لحظاتی پیش در فاز ۲ | عکس تزئینی",
+            "red_text": null,
+            "image_url": "",
+            "image_count": 0,
+            "action": {
+              "payload": {
+                "web_info": {
+                  "district_persian": "فاز ۲",
+                  "city_persian": ""
+                }
+              }
+            }
+          }
+        },
+        {
+          "widget_type": "POST_ROW",
+          "data": {
+            "token": "wadQ1Jc3",
+            "title": "یک خوابه شخصی ساز سند تک برگ مجتمع غدیر",
+            "middle_description_text": "۵,۴۰۰,۰۰۰,۰۰۰ تومان",
+            "bottom_description_text": "دقایقی پیش در فاز ۱ | عکس تزئینی",
+            "red_text": null,
+            "image_url": "",
+            "image_count": 0,
+            "action": {
+              "payload": {
+                "web_info": {
+                  "district_persian": "فاز ۱",
+                  "city_persian": ""
+                }
+              }
+            }
+          }
+        },
+        {
+          "widget_type": "POST_ROW",
+          "data": {
+            "token": "gagT4nd2",
+            "title": "فروش ۱خواب ملکی سلحشوران۲",
+            "middle_description_text": "۵,۱۰۰,۰۰۰,۰۰۰ تومان",
+            "bottom_description_text": "در فاز ۱ | عکس تزئینی",
+            "red_text": "نردبان شده",
+            "image_url": "",
+            "image_count": 0,
+            "action": {
+              "payload": {
+                "web_info": {
+                  "district_persian": "فاز ۱",
+                  "city_persian": ""
+                }
+              }
+            }
+          }
+        },
+        {
+          "widget_type": "POST_ROW",
+          "data": {
+            "token": "wadMlN6J",
+            "title": "آپارتمان‌ دو خوابه 125 متری شیک بلوار دانش",
+            "middle_description_text": "۱۱,۴۰۰,۰۰۰,۰۰۰ تومان",
+            "bottom_description_text": "دقایقی پیش در فاز ۱ | عکس تزئینی",
+            "red_text": null,
+            "image_url": "",
+            "image_count": 0,
+            "action": {
+              "payload": {
+                "web_info": {
+                  "district_persian": "فاز ۱",
+                  "city_persian": ""
+                }
+              }
+            }
+          }
+        },
+        {
+          "widget_type": "POST_ROW",
+          "data": {
+            "token": "wadMFG5j",
+            "title": "مسکن مهر دو خوابه فوق لوکس فاز یک صدرا بر بلوار",
+            "middle_description_text": "۷,۹۰۰,۰۰۰,۰۰۰ تومان",
+            "bottom_description_text": "دقایقی پیش در فاز ۱ | عکس تزئینی",
+            "red_text": null,
+            "image_url": "",
+            "image_count": 0,
+            "action": {
+              "payload": {
+                "web_info": {
+                  "district_persian": "فاز ۱",
+                  "city_persian": ""
+                }
+              }
+            }
+          }
+        },
+        {
+          "widget_type": "POST_ROW",
+          "data": {
+            "token": "gam-UhA9",
+            "title": "اپارتمان 125متری دوخواب صدرا فازیک",
+            "middle_description_text": "۱۰,۰۰۰,۰۰۰,۰۰۰ تومان",
+            "bottom_description_text": "گروه ساختمانی اسپیناس در فاز ۱ | ۶",
+            "red_text": "نردبان شده",
+            "image_url": "",
+            "image_count": 0,
+            "action": {
+              "payload": {
+                "web_info": {
+                  "district_persian": "فاز ۱",
+                  "city_persian": ""
+                }
+              }
+            }
+          }
+        },
+        {
+          "widget_type": "POST_ROW",
+          "data": {
+            "token": "gal2VzKh",
+            "title": "اپارتمان 160متری دوخواب سالن بزرگ صدرا فازیک",
+            "middle_description_text": "۱۰,۰۰۰,۰۰۰,۰۰۰ تومان",
+            "bottom_description_text": "گروه ساختمانی اسپیناس در فاز ۱ | ۶",
+            "red_text": "نردبان شده",
+            "image_url": "",
+            "image_count": 0,
+            "action": {
+              "payload": {
+                "web_info": {
+                  "district_persian": "فاز ۱",
+                  "city_persian": ""
+                }
+              }
+            }
+          }
+        }
+      ],
+      "_source": "dom",
+      "_target": "sadra"
+    },
+    {
+      "list_widgets": [
+        {
+          "widget_type": "POST_ROW",
+          "data": {
+            "token": "gaw1lB0D",
+            "title": "122 متری 2 خواب ویودار، طبقه 3",
+            "middle_description_text": "۱۸,۵۰۰,۰۰۰,۰۰۰ تومان",
+            "bottom_description_text": "مهدی بهبهانی در فاز ۱ | ۹",
+            "red_text": "نردبان شده",
+            "image_url": "",
+            "image_count": 0,
+            "action": {
+              "payload": {
+                "web_info": {
+                  "district_persian": "فاز ۱",
+                  "city_persian": ""
+                }
+              }
+            }
+          }
+        },
+        {
+          "widget_type": "POST_ROW",
+          "data": {
+            "token": "gaVl9SHU",
+            "title": "اپارتمان شخصی ساز 130 متری",
+            "middle_description_text": "۱۰۰,۰۰۰,۰۰۰,۰۰۰ تومان",
+            "bottom_description_text": "مشاور سینا خواجی در فاز ۱ | ۵",
+            "red_text": "نردبان شده",
+            "image_url": "",
+            "image_count": 0,
+            "action": {
+              "payload": {
+                "web_info": {
+                  "district_persian": "فاز ۱",
+                  "city_persian": ""
+                }
+              }
+            }
+          }
+        },
+        {
+          "widget_type": "POST_ROW",
+          "data": {
+            "token": "gaJb9AM6",
+            "title": "اپارتمان سه خواب 160 متری فوق لوکس کلید نخورده",
+            "middle_description_text": "۱۰۰,۰۰۰,۰۰۰,۰۰۰ تومان",
+            "bottom_description_text": "مشاور سینا خواجی در فاز ۱ | ۵",
+            "red_text": "نردبان شده",
+            "image_url": "",
+            "image_count": 0,
+            "action": {
+              "payload": {
+                "web_info": {
+                  "district_persian": "فاز ۱",
+                  "city_persian": ""
+                }
+              }
+            }
+          }
+        },
+        {
+          "widget_type": "POST_ROW",
+          "data": {
+            "token": "waUA3pHB",
+            "title": "آپارتمان بلوارحافظ ۱۳۵متری",
+            "middle_description_text": "۱۴,۰۰۰,۰۰۰,۰۰۰ تومان",
+            "bottom_description_text": "املاک صالح اسدی در فاز ۱ | عکس تزئینی",
+            "red_text": "نردبان شده",
+            "image_url": "",
+            "image_count": 0,
+            "action": {
+              "payload": {
+                "web_info": {
+                  "district_persian": "فاز ۱",
+                  "city_persian": ""
+                }
+              }
+            }
+          }
+        },
+        {
+          "widget_type": "POST_ROW",
+          "data": {
+            "token": "waUEX7Px",
+            "title": "آپارتمان بلواردانش ۱۲۵متری",
+            "middle_description_text": "۱۴,۵۰۰,۰۰۰,۰۰۰ تومان",
+            "bottom_description_text": "املاک صالح اسدی در فاز ۱ | عکس تزئینی",
+            "red_text": "نردبان شده",
+            "image_url": "",
+            "image_count": 0,
+            "action": {
+              "payload": {
+                "web_info": {
+                  "district_persian": "فاز ۱",
+                  "city_persian": ""
+                }
+              }
+            }
+          }
+        },
+        {
+          "widget_type": "POST_ROW",
+          "data": {
+            "token": "gaVlNjPY",
+            "title": "اپارتمان دو خواب 125 متری کم واحد",
+            "middle_description_text": "۱۰۰,۰۰۰,۰۰۰,۰۰۰ تومان",
+            "bottom_description_text": "مشاور سینا خواجی در فاز ۱ | ۶",
+            "red_text": "نردبان شده",
+            "image_url": "",
+            "image_count": 0,
+            "action": {
+              "payload": {
+                "web_info": {
+                  "district_persian": "فاز ۱",
+                  "city_persian": ""
+                }
+              }
+            }
+          }
+        },
+        {
+          "widget_type": "POST_ROW",
+          "data": {
+            "token": "gaVl9aud",
+            "title": "دو خواب 135 متری فوق لوکس شخصی ساز",
+            "middle_description_text": "۱۰۰,۰۰۰,۰۰۰,۰۰۰ تومان",
+            "bottom_description_text": "مشاور سینا خواجی در فاز ۱ | ۵",
+            "red_text": "نردبان شده",
+            "image_url": "",
+            "image_count": 0,
+            "action": {
+              "payload": {
+                "web_info": {
+                  "district_persian": "فاز ۱",
+                  "city_persian": ""
+                }
+              }
+            }
+          }
+        },
+        {
+          "widget_type": "POST_ROW",
+          "data": {
+            "token": "gavX_N6_",
+            "title": "فروش واحد های خام صفر کلید نخورده",
+            "middle_description_text": "۱۵,۰۰۰,۰۰۰,۰۰۰ تومان",
+            "bottom_description_text": "در فاز ۱ | ۱",
+            "red_text": "نردبان شده",
+            "image_url": "",
+            "image_count": 0,
+            "action": {
+              "payload": {
+                "web_info": {
+                  "district_persian": "فاز ۱",
+                  "city_persian": ""
+                }
+              }
+            }
+          }
+        },
+        {
+          "widget_type": "POST_ROW",
+          "data": {
+            "token": "waYYQyC2",
+            "title": "فروش تخصصی واحد در صدا سیما",
+            "middle_description_text": "۱۲,۲۰۰,۰۰۰,۰۰۰ تومان",
+            "bottom_description_text": "در فاز ۱ | ۵",
+            "red_text": "نردبان شده",
+            "image_url": "",
+            "image_count": 0,
+            "action": {
+              "payload": {
+                "web_info": {
+                  "district_persian": "فاز ۱",
+                  "city_persian": ""
+                }
+              }
+            }
+          }
+        }
+      ],
+      "_source": "dom",
+      "_target": "sadra"
+    }
+  ]
+}

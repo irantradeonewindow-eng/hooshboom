@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+dist/
+build/
+.venv/
+venv/
+env/
+
+# Data (keep structure, ignore large raw files if needed)
+# data/raw/*.json   # uncomment if you don't want to commit raw dumps
+*.log
+
+# IDE
+.idea/
+.vscode/
+*.swp
+.DS_Store
+
+# Playwright
+.playwright/
+
+# Temporary
+tmp/
+temp/
+*.tmp
+
+# Debug dumps from failed scrapes (screenshots / HTML)
+data/debug/
+*.tmp
+
+# Ignore raw scraped data
+data/raw/
+!data/processed/
+!data/history/

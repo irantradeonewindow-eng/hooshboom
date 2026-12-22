@@ -1,0 +1,22 @@
+{
+  "total_listings": 216,
+  "valid_price_count": 194,
+  "ladder_count": 153,
+  "ladder_percent": 70.8,
+  "by_district": {
+    "فاز ۱": 202,
+    "فاز ۲": 13,
+    "نامشخص": 1
+  },
+  "min_price": 1670000000,
+  "max_price": 26500000000,
+  "mean_price": 11598969072,
+  "median_price": 10800000000,
+  "date": "2026-12-06",
+  "source_file": "capture_2026-12-06.json",
+  "complete": false,
+  "complete_by_target": null,
+  "by_target": {
+    "sadra": 216
+  }
+}
