@@ -93,6 +93,10 @@ if __name__ == "__main__":
 
 
 # --- Hooshboom Telegram Notification ---
+
+if not args.skip_report:
+    _notify_latest_report()
+
 def _notify_latest_report() -> None:
     import os
     import sys
