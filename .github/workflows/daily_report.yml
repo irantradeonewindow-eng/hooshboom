@@ -26,13 +26,14 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
+          python -m playwright install --with-deps chromium || true
 
       - name: Run analysis and send Telegram report
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
         run: |
-          PYTHONPATH=src python scripts/run_daily.py
+          PYTHONPATH=src python scripts/run_daily.py --scrape
 
       - name: Commit updated processed/history data
         run: |
