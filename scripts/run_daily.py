@@ -90,10 +90,6 @@ def main() -> None:
     print("\nDaily pipeline finished.")
 
 
-if __name__ == "__main__":
-    main()
-
-
 # --- Hooshboom Telegram Notification ---
 def _notify_latest_report() -> None:
     import os
@@ -122,3 +118,7 @@ def _notify_latest_report() -> None:
 
     send_telegram_report(f"📊 {latest.stem}\n\n{content}")
     print(f"Sent Telegram report: {latest.name}")
+
+
+if __name__ == "__main__":
+    main()
