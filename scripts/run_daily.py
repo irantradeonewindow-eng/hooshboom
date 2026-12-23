@@ -85,6 +85,8 @@ def main() -> None:
     if not args.skip_report:
         run([py, "scripts/generate_report.py", "--latest"])
 
+    if not getattr(args, "skip_report", False):
+        _notify_latest_report()
     print("\nDaily pipeline finished.")
 
 
