@@ -36,3 +36,9 @@ data/debug/
 data/raw/
 !data/processed/
 !data/history/
+
+data/processed/
+data/history/
+data/archive/
+outputs/figures/
+outputs/reports/

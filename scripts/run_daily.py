@@ -46,6 +46,8 @@ def main() -> None:
     ap.add_argument("--skip-charts", action="store_true")
     ap.add_argument("--skip-report", action="store_true")
     ap.add_argument("--skip-history", action="store_true")
+    ap.add_argument("--skip-infographic", action="store_true")
+    ap.add_argument("--channel", default="", help="@channel text printed in the infographic footer")
     args = ap.parse_args()
 
     raw_dir = ROOT / "data" / "raw"
@@ -82,42 +84,14 @@ def main() -> None:
         run([py, "scripts/build_history.py"])
     if not args.skip_charts:
         run([py, "scripts/generate_charts.py", "--latest"])
+    if not args.skip_infographic:
+        # never fails the pipeline: needs >=1 complete day and Playwright/Chromium
+        run([py, "scripts/generate_infographic.py", "--target", "sadra"]
+            + (["--channel", args.channel] if args.channel else []), check=False)
     if not args.skip_report:
         run([py, "scripts/generate_report.py", "--latest"])
 
-    if not getattr(args, "skip_report", False):
-        _notify_latest_report()
     print("\nDaily pipeline finished.")
-
-
-# --- Hooshboom Telegram Notification ---
-def _notify_latest_report() -> None:
-    import os
-    import sys
-    from pathlib import Path
-
-    root = Path(__file__).resolve().parents[1]
-    reports_dir = root / "outputs" / "reports"
-    reports = sorted(reports_dir.glob("report_*.md"))
-    if not reports:
-        print("No report_*.md found in outputs/reports; skipping Telegram notify.")
-        return
-
-    latest = reports[-1]
-    content = latest.read_text(encoding="utf-8").strip()
-    if not content:
-        print(f"Report {latest.name} is empty; skipping Telegram notify.")
-        return
-
-    if not os.getenv("TELEGRAM_BOT_TOKEN") or not os.getenv("TELEGRAM_CHANNEL_ID"):
-        print("TELEGRAM_BOT_TOKEN or TELEGRAM_CHANNEL_ID not set; skipping Telegram notify.")
-        return
-
-    sys.path.insert(0, str(root / "src"))
-    from divar_sadra.notifier import send_telegram_report
-
-    send_telegram_report(f"📊 {latest.stem}\n\n{content}")
-    print(f"Sent Telegram report: {latest.name}")
 
 
 if __name__ == "__main__":

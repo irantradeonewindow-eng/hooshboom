@@ -1,0 +1,52 @@
+name: Telegram daily post
+
+# Runs ONLY when the laptop pushes a new infographic (or manually). It does not scrape and
+# does not need Chromium, so each run is ~30-60 s = ~1 billed minute.
+on:
+  push:
+    paths:
+      - "outputs/infographics/latest_*"
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Send again even if this date was already sent"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: telegram-post
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      PYTHONUTF8: "1"
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Install requests
+        run: pip install --quiet requests
+
+      - name: Send photo + text report
+        run: python scripts/send_telegram.py ${{ inputs.force && '--force' || '' }}
+
+      - name: Remember what was sent
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add outputs/infographics/last_sent_*.txt || true
+          if git diff --staged --quiet; then
+            echo "Nothing to record"
+          else
+            git commit -m "chore: record last Telegram post [skip ci]"
+            git pull --rebase --autostash origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi
