@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 r"""
 Generate charts from processed listings. Safe on empty / sparse data.
 Usage:
@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 from collections import Counter
 from pathlib import Path
@@ -42,8 +43,8 @@ def main() -> int:
     ap.add_argument("--latest", action="store_true")
     args = ap.parse_args()
 
-    processed_dir = ROOT / "data" / "processed"
-    figures_dir = ROOT / "outputs" / "figures"
+    data_root = Path(os.environ.get("DATA_ROOT") or os.environ.get("HOOSHBOOM_DATA_ROOT") or ROOT); processed_dir = data_root / "data" / "processed"
+    figures_dir = data_root / "outputs" / "figures"
     ensure_dirs(figures_dir)
 
     if args.input:
@@ -140,3 +141,4 @@ def main() -> int:
 
 if __name__ == "__main__":
     sys.exit(main())
+

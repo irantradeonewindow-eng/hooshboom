@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 """
 Generate a daily Markdown report.
 Usage:
@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -31,9 +32,9 @@ def main():
     parser.add_argument("--date")
     args = parser.parse_args()
 
-    metrics_dir = ROOT / "reports" / "metrics"
-    reports_dir = ROOT / "outputs" / "reports"
-    figures_dir = ROOT / "outputs" / "figures"
+    data_root = Path(os.environ.get("DATA_ROOT") or os.environ.get("HOOSHBOOM_DATA_ROOT") or ROOT); metrics_dir = data_root / "reports" / "metrics"
+    reports_dir = data_root / "outputs" / "reports"
+    figures_dir = data_root / "outputs" / "figures"
     ensure_dirs(reports_dir)
 
     files = sorted(metrics_dir.glob("summary_*.json"))
@@ -93,3 +94,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

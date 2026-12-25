@@ -64,8 +64,8 @@ def main() -> int:
     args = ap.parse_args()
 
     data_root = Path(os.environ.get("DATA_ROOT") or os.environ.get("HOOSHBOOM_DATA_ROOT") or ROOT); raw_dir = data_root / "data" / "raw"
-    processed_dir = ROOT / "data" / "processed"
-    metrics_dir = ROOT / "reports" / "metrics"
+    processed_dir = data_root / "data" / "processed"
+    metrics_dir = data_root / "reports" / "metrics"
     ensure_dirs(processed_dir, metrics_dir)
 
     if args.input:
@@ -127,4 +127,5 @@ def main() -> int:
 
 if __name__ == "__main__":
     sys.exit(main())
+
 
