@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 r"""
 Process a raw capture JSON -> clean listings + ML features CSV + summary.
 Never writes anything when the capture has 0 listings (exit code 2).
@@ -63,7 +63,7 @@ def main() -> int:
     ap.add_argument("--date", help="Force output date (YYYY-MM-DD)")
     args = ap.parse_args()
 
-    raw_dir = ROOT / "data" / "raw"
+    data_root = Path(os.environ.get("DATA_ROOT") or os.environ.get("HOOSHBOOM_DATA_ROOT") or ROOT); raw_dir = data_root / "data" / "raw"
     processed_dir = ROOT / "data" / "processed"
     metrics_dir = ROOT / "reports" / "metrics"
     ensure_dirs(processed_dir, metrics_dir)
@@ -127,3 +127,4 @@ def main() -> int:
 
 if __name__ == "__main__":
     sys.exit(main())
+
