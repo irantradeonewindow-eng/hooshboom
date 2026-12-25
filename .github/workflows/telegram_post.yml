@@ -1,9 +1,19 @@
+
 name: Telegram daily post
 
 on:
+  # Run after the ECR deployment has completed successfully.
+  workflow_run:
+    workflows: ["Build and Push to ECR"]
+    types: [completed]
+    branches: [main]
+
+  # Daily run and retry (UTC).
   schedule:
-    - cron: "0 5 * * *"     # 08:30 Tehran, after the 08:00 Lambda run
-    - cron: "30 6 * * *"    # retry; a no-op (~20 s) if today's post already went out
+    - cron: "0 5 * * *"
+    - cron: "30 6 * * *"
+
+  # Manual execution.
   workflow_dispatch:
     inputs:
       force:
@@ -28,23 +38,40 @@ env:
 
 jobs:
   post:
+    # Do not run after a failed ECR deployment.
+    if: >-
+      github.event_name != 'workflow_run' ||
+      github.event.workflow_run.conclusion == 'success'
+
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
+
     steps:
-      - uses: actions/checkout@v4
-
-      - uses: actions/setup-python@v5
+      - name: Checkout
+        uses: actions/checkout@v4
         with:
-          python-version: "3.12"
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
 
-      - name: Install light deps
+      # AWS authentication through GitHub OIDC.
+      - name: Configure AWS credentials (OIDC)
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: arn:aws:iam::196432867423:role/github-actions-hooshboom
+          aws-region: eu-central-1
+          role-session-name: GitHubActions-Hooshboom-Telegram
+
+      - name: Verify AWS identity
+        run: aws sts get-caller-identity
+
+      - name: Install light dependencies
         run: pip install --quiet boto3 requests
-      
-      - name: Check S3 + download history
-        id: s3
-        run: python scripts/s3_sync.py down --target "$TARGET" $FORCE
 
-      - name: Install render deps (pandas, Playwright)
+      - name: Check S3 and download history
+        id: s3
+        run: |
+          python scripts/s3_sync.py down --target "$TARGET" $FORCE
+
+      - name: Install render dependencies
         if: steps.s3.outputs.needs_post == 'true'
         id: deps
         run: |
@@ -58,23 +85,34 @@ jobs:
           path: ~/.cache/ms-playwright
           key: pw-${{ runner.os }}-${{ steps.deps.outputs.pw }}
 
-      - name: Install Chromium + Persian fonts
+      - name: Install Chromium and Persian fonts
         if: steps.s3.outputs.needs_post == 'true'
         run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-core
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq fonts-noto-core
           python -m playwright install --with-deps chromium
 
       - name: Render infographic
         if: steps.s3.outputs.needs_post == 'true'
-        run: python scripts/generate_infographic.py --target "$TARGET" --channel "${{ vars.TELEGRAM_CHANNEL_HANDLE }}"
+        run: |
+          python scripts/generate_infographic.py \
+            --target "$TARGET" \
+            --channel "${{ vars.TELEGRAM_CHANNEL_HANDLE }}"
 
       - name: Send to Telegram
         if: steps.s3.outputs.needs_post == 'true'
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
-        run: python scripts/send_telegram.py --target "$TARGET" --expect-date "${{ steps.s3.outputs.expected_date }}" $FORCE
+        run: |
+          python scripts/send_telegram.py \
+            --target "$TARGET" \
+            --expect-date "${{ steps.s3.outputs.expected_date }}" \
+            $FORCE
 
-      - name: Upload infographic + sent-marker to S3 (only after a confirmed post)
+      - name: Upload infographic and sent marker to S3
         if: steps.s3.outputs.needs_post == 'true'
-        run: python scripts/s3_sync.py up --target "$TARGET" --expect-date "${{ steps.s3.outputs.expected_date }}"
+        run: |
+          python scripts/s3_sync.py up \
+            --target "$TARGET" \
+            --expect-date "${{ steps.s3.outputs.expected_date }}"
