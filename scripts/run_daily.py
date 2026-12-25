@@ -1,8 +1,8 @@
 r"""
 Daily pipeline:
-  1. (optional) --scrape      live scrape -> data/raw/capture_<date>.json
-  2. process_data             clean + ML features
-  3. build_history            merge into the historical panel / master tables
+  1. (optional) --scrape
+  2. process_data
+  3. build_history
   4. generate_charts + generate_report
 """
 import argparse
@@ -21,44 +21,45 @@ DATA_ROOT = Path(
 )
 sys.path.insert(0, str(ROOT / "src"))
 
-from divar_sadra.utils import date_from_iso, setup_console, today_str
+from divar_sadra.utils import setup_console, today_str
 
 
-def run(cmd: list[str], check: bool = True) -> int:
+def run(cmd, check=True):
     print(f"\n>>> {' '.join(cmd)}", flush=True)
     env = os.environ.copy()
     env["HOOSHBOOM_DATA_ROOT"] = str(DATA_ROOT)
-    rc = subprocess.run(cmd, cwd=ROOT, env=env).returncode
+    rc = subprocess.run(cmd, cwd=str(ROOT), env=env).returncode
     if rc != 0 and check:
         sys.exit(rc)
     return rc
 
 
-def main() -> None:
+def main(argv=None):
     setup_console()
     ap = argparse.ArgumentParser()
     ap.add_argument("--scrape", action="store_true")
-    ap.add_argument("--cdp", help="attach to a running Chrome, e.g. http://localhost:9222")
+    ap.add_argument("--cdp", help="Chrome CDP address")
     ap.add_argument("--max-scrolls", type=int, default=40)
-    ap.add_argument("--from-capture", help="Copy a capture JSON into data/raw/ then process")
-    ap.add_argument("--latest", action="store_true", help="Process newest capture already in data/raw/")
+    ap.add_argument("--from-capture", help="Copy a capture JSON into data/raw/")
+    ap.add_argument("--latest", action="store_true")
     ap.add_argument("--skip-charts", action="store_true")
     ap.add_argument("--skip-report", action="store_true")
-    args = ap.parse_args()
+    args = ap.parse_args(argv)
 
+    print(f"DATA_ROOT={DATA_ROOT}", flush=True)
     raw_dir = DATA_ROOT / "data" / "raw"
     raw_dir.mkdir(parents=True, exist_ok=True)
     py = sys.executable
 
     if args.scrape:
         rc = run(
-            [py, "scripts/scrape_divar.py", "--max-scrolls", str(args.max_scrolls)]
+            [py, "scripts/scrape_list.py", "--max-scrolls", str(args.max_scrolls)]
             + (["--cdp", args.cdp] if args.cdp else []),
             check=False,
         )
         if rc == 2:
-            print("Scrape produced no usable data - pipeline stopped, nothing was overwritten.")
-            sys.exit(2)
+            print("Scrape empty - stop.")
+            return {"status": "aborted", "reason": "empty_scrape"}
         run([py, "scripts/process_data.py", "--latest"])
     elif args.from_capture:
         src = Path(args.from_capture)
@@ -75,14 +76,16 @@ def main() -> None:
         run([py, "scripts/process_data.py", "--latest"])
     else:
         print("Use --scrape, --from-capture <file> or --latest")
-        return
+        return {"status": "noop"}
 
     run([py, "scripts/build_history.py"])
     if not args.skip_charts:
-        run([py, "scripts/generate_charts.py"])
+        run([py, "scripts/generate_charts.py", "--latest"])
     if not args.skip_report:
-        run([py, "scripts/generate_report.py"])
+        run([py, "scripts/generate_report.py", "--latest"])
+
+    return {"status": "ok", "data_root": str(DATA_ROOT)}
 
 
 if __name__ == "__main__":
-    main()
+    print(main())
