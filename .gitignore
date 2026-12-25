@@ -10,35 +10,36 @@ build/
 venv/
 env/
 
-# Data (keep structure, ignore large raw files if needed)
-# data/raw/*.json   # uncomment if you don't want to commit raw dumps
+# Secrets & local archives
+.env
+.env.*
 *.log
+*.bak
+*.zip
+*.tmp
 
-# IDE
+# IDE & OS
 .idea/
 .vscode/
 *.swp
 .DS_Store
 
-# Playwright
+# Playwright & temp
 .playwright/
-
-# Temporary
 tmp/
 temp/
-*.tmp
 
-# Debug dumps from failed scrapes (screenshots / HTML)
-data/debug/
-*.tmp
-
-# Ignore raw scraped data
+# Data & debug dumps
 data/raw/
-!data/processed/
-!data/history/
-
+data/debug/
+data/archive/
 data/processed/
 data/history/
-data/archive/
+
+# Outputs
 outputs/figures/
 outputs/reports/
+outputs/infographics/
+outputs/infographics/
+*.zip
+.env
