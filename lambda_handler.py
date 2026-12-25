@@ -1,4 +1,5 @@
-﻿import os
+﻿import json
+import os
 import traceback
 from pathlib import Path
 import boto3
@@ -23,8 +24,13 @@ def _pull_inputs(s3):
     if listings:
         latest = listings[-1]
         date_part = latest.stem.replace("listings_", "")
+        raw_data = json.loads(latest.read_text(encoding="utf-8"))
+        if isinstance(raw_data, list):
+            payload = {"collected_at": f"{date_part}T00:00:00Z", "listings": raw_data}
+        else:
+            payload = raw_data
         capture = raw_dir / f"capture_{date_part}.json"
-        capture.write_bytes(latest.read_bytes())
+        capture.write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")
         return capture.name
     return None
 
@@ -51,6 +57,6 @@ def handler(event, context):
             argv.append("--skip-report")
         result = run_daily.main(argv)
         _push_outputs(s3)
-        return {"statusCode": 200, "build": "v6", "prepared_capture": prepared, "result": result}
+        return {"statusCode": 200, "build": "v7", "prepared_capture": prepared, "result": result}
     except Exception as exc:
-        return {"statusCode": 500, "build": "v6", "error": str(exc), "traceback": traceback.format_exc()}
+        return {"statusCode": 500, "build": "v7", "error": str(exc), "traceback": traceback.format_exc()}
