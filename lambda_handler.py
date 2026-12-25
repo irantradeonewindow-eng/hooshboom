@@ -1,10 +1,9 @@
-﻿import inspect
-import json
+import inspect
 import os
 import traceback
 import boto3
 
-import run_daily
+from scripts import run_daily
 
 
 def _call_run_daily(event, context):
@@ -23,7 +22,7 @@ def _call_run_daily(event, context):
     if hasattr(run_daily, "run") and callable(run_daily.run):
         return run_daily.run()
 
-    raise RuntimeError("No main() or run() entrypoint found in run_daily.py")
+    raise RuntimeError("No main() or run() entrypoint found in scripts/run_daily.py")
 
 
 def handler(event, context):
@@ -36,7 +35,8 @@ def handler(event, context):
         keys = [obj["Key"] for obj in resp.get("Contents", [])]
         return {
             "statusCode": 200,
-            "entrypoint": "run_daily",
+            "build": "v3",
+            "entrypoint": "scripts.run_daily",
             "result": result if isinstance(result, (dict, list, str, int, float, bool, type(None))) else str(result),
             "bucket": bucket,
             "objects_count": len(keys),
@@ -44,6 +44,7 @@ def handler(event, context):
     except Exception as exc:
         return {
             "statusCode": 500,
+            "build": "v3",
             "error": str(exc),
             "traceback": traceback.format_exc(),
         }
