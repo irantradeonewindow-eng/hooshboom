@@ -25,3 +25,10 @@ jobs:
           docker build --platform linux/amd64 -t hooshboom-lambda .
           docker tag hooshboom-lambda:latest 196432867423.dkr.ecr.eu-central-1.amazonaws.com/hooshboom-lambda:latest
           docker push 196432867423.dkr.ecr.eu-central-1.amazonaws.com/hooshboom-lambda:latest
+      - name: Update Lambda to new image
+        run: |
+          aws lambda update-function-code \
+            --function-name hooshboom-lambda \
+            --image-uri 196432867423.dkr.ecr.eu-central-1.amazonaws.com/hooshboom-lambda:latest \
+            --region eu-central-1
+          aws lambda wait function-updated --function-name hooshboom-lambda --region eu-central-1          
