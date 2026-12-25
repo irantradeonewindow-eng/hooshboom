@@ -38,7 +38,7 @@ from divar_sadra.utils import setup_console  # noqa: E402
 
 JALALI_MONTHS = ["فروردین", "اردیبهشت", "خرداد", "تیر", "مرداد", "شهریور",
                  "مهر", "آبان", "آذر", "دی", "بهمن", "اسفند"]
-FONT = "'Vazirmatn','Tahoma','Segoe UI','DejaVu Sans',sans-serif"
+FONT = "'Vazirmatn','Tahoma','Noto Sans Arabic','Segoe UI','DejaVu Sans',sans-serif"
 
 
 # ----------------------------------------------------------------------------- helpers

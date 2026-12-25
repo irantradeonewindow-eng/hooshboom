@@ -67,6 +67,7 @@ def main() -> int:
     ap.add_argument("--target", default="sadra")
     ap.add_argument("--force", action="store_true")
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--expect-date", help="exit 0 without sending unless the infographic is for this YYYY-MM-DD")
     ap.add_argument("--media", choices=["both", "photo", "document"], default="both",
                     help="photo = preview (Telegram shrinks it to ~1280px), document = original quality")
     ap.add_argument("--api-base", default=os.getenv("TELEGRAM_API_BASE", "https://api.telegram.org"))
@@ -80,6 +81,10 @@ def main() -> int:
         print(f"Nothing to send, missing: {', '.join(missing)}")
         return 0
     date = json.loads(meta_f.read_text(encoding="utf-8")).get("date", "")
+    if args.expect_date and date != args.expect_date:
+        print(f"::warning::infographic date {date} != expected {args.expect_date}; nothing sent "
+              f"(newest processed day is probably not a complete scrape).")
+        return 0
     marker = DIR / f"last_sent_{t}.txt"
     if not args.force and marker.exists() and marker.read_text(encoding="utf-8").strip() == date:
         print(f"{date} was already sent; skipping (use --force to resend).")

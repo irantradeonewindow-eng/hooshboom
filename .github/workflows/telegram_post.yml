@@ -1,52 +1,85 @@
 name: Telegram daily post
 
-# Runs ONLY when the laptop pushes a new infographic (or manually). It does not scrape and
-# does not need Chromium, so each run is ~30-60 s = ~1 billed minute.
 on:
-  push:
-    paths:
-      - "outputs/infographics/latest_*"
+  schedule:
+    - cron: "0 5 * * *"     # 08:30 Tehran, after the 08:00 Lambda run
+    - cron: "30 6 * * *"    # retry; a no-op (~20 s) if today's post already went out
   workflow_dispatch:
     inputs:
       force:
-        description: "Send again even if this date was already sent"
+        description: "Post again even if this date was already sent"
         type: boolean
         default: false
 
 permissions:
-  contents: write
+  id-token: write
+  contents: read
 
 concurrency:
   group: telegram-post
   cancel-in-progress: false
 
+env:
+  AWS_REGION: eu-central-1
+  S3_BUCKET: hooshboom-sadra-data
+  TARGET: sadra
+  PYTHONUTF8: "1"
+  FORCE: ${{ inputs.force && '--force' || '' }}
+
 jobs:
   post:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
-    env:
-      PYTHONUTF8: "1"
-      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-      TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
         with:
-          fetch-depth: 1
+          python-version: "3.12"
 
-      - name: Install requests
-        run: pip install --quiet requests
+      - name: Install light deps
+        run: pip install --quiet boto3 requests
 
-      - name: Send photo + text report
-        run: python scripts/send_telegram.py ${{ inputs.force && '--force' || '' }}
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
 
-      - name: Remember what was sent
+      - name: Check S3 + download history
+        id: s3
+        run: python scripts/s3_sync.py down --target "$TARGET" $FORCE
+
+      - name: Install render deps (pandas, Playwright)
+        if: steps.s3.outputs.needs_post == 'true'
+        id: deps
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add outputs/infographics/last_sent_*.txt || true
-          if git diff --staged --quiet; then
-            echo "Nothing to record"
-          else
-            git commit -m "chore: record last Telegram post [skip ci]"
-            git pull --rebase --autostash origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}"
-          fi
+          pip install --quiet pandas numpy playwright
+          echo "pw=$(pip show playwright | awk '/^Version:/{print $2}')" >> "$GITHUB_OUTPUT"
+
+      - name: Cache Playwright browsers
+        if: steps.s3.outputs.needs_post == 'true'
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: pw-${{ runner.os }}-${{ steps.deps.outputs.pw }}
+
+      - name: Install Chromium + Persian fonts
+        if: steps.s3.outputs.needs_post == 'true'
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-core
+          python -m playwright install --with-deps chromium
+
+      - name: Render infographic
+        if: steps.s3.outputs.needs_post == 'true'
+        run: python scripts/generate_infographic.py --target "$TARGET" --channel "${{ vars.TELEGRAM_CHANNEL_HANDLE }}"
+
+      - name: Send to Telegram
+        if: steps.s3.outputs.needs_post == 'true'
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
+        run: python scripts/send_telegram.py --target "$TARGET" --expect-date "${{ steps.s3.outputs.expected_date }}" $FORCE
+
+      - name: Upload infographic + sent-marker to S3 (only after a confirmed post)
+        if: steps.s3.outputs.needs_post == 'true'
+        run: python scripts/s3_sync.py up --target "$TARGET" --expect-date "${{ steps.s3.outputs.expected_date }}"
